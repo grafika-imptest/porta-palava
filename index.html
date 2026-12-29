@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Porta Pálava — apartmány Brod nad Dyjí</title>
+<meta name="claude:search" content="Teaser web apartmánového projektu Porta Pálava v Brodě nad Dyjí. Obsahuje úvodní vizualizaci, registraci zájemců s formulářem, vybavení areálu, lokalitu s mapou a referenční projekt developera. Světlý, klidný design se zelenými akcenty.">
 <meta name="description" content="Porta Pálava – nový apartmánový areál v Brodě nad Dyjí u Novomlýnských nádrží, pod Pálavou. Připravujeme. Zaregistrujte se jako první.">
 <meta property="og:title" content="Porta Pálava — apartmány pod Pálavou">
 <meta property="og:image" content="aerial-hills.webp">
@@ -174,7 +175,11 @@ body.ready .hero .a2{transition-delay:.15s}body.ready .hero .a3{transition-delay
 .car__cap{margin-top:18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);min-height:1.6em}
 .loc__state{margin:clamp(40px,5vw,70px) auto 0;max-width:30ch;font:300 clamp(22px,2.2vw,32px)/1.25 var(--serif);letter-spacing:-.01em}
 .loc__p{margin:20px auto 0;max-width:62ch;font-size:14px;color:var(--muted)}
-.loc__tags{margin-top:26px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.loc__hi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);max-width:1100px;margin:clamp(36px,4vw,56px) auto 0;text-align:left}
+.loc__hi>div{border-top:1px solid var(--ink);padding-top:18px}
+.loc__hi h3{font:400 clamp(22px,2vw,28px)/1.15 var(--serif)}
+.loc__hi p{margin-top:10px;font-size:15px;color:var(--muted)}
+.loc__tags{margin-top:clamp(30px,3.5vw,44px);display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
 .loc__tags span{font-size:12px;padding:7px 14px;border:1px solid var(--line);border-radius:99px}
 
 /* mapa */
@@ -287,7 +292,7 @@ form.done>*:not(.thanks){display:none}form.done .thanks{display:block}
 
 /* footer */
 footer{padding:clamp(8px,1vw,16px) 0 26px}
-.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:20px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}
 .foot img{width:110px}
 .foot h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;margin-bottom:10px}
 .foot p,.foot a{font-size:14px;color:var(--muted);line-height:1.8}
@@ -299,6 +304,7 @@ footer{padding:clamp(8px,1vw,16px) 0 26px}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
 
 @media (max-width:1024px){
+  .loc__hi{grid-template-columns:1fr}
   .am{grid-template-columns:1fr}
   .am__pic{order:-1;height:420px}
   .hdr nav{display:none}
@@ -385,6 +391,32 @@ h2 i,h3 i,.ess h2 i,.loc h2 i,.mapsec h2 i{font-style:normal;font-synthesis:none
 .ref__img--photo img{width:100%;height:100%;object-fit:cover}
 .dev__nums b{color:var(--cream)!important}
 .ff .pill::before{display:none}
+.dev__link{display:inline-block;margin-top:28px;font-size:13px;letter-spacing:.06em;color:var(--cream);border-bottom:1px solid currentColor;padding-bottom:3px;align-self:flex-start}
+.dev__link::after{content:" →"}
+a.ref__img--photo{display:block}
+
+/* režim úprav */
+.editing .rv,.editing .tr,.editing .ir,.editing .ri{opacity:1!important;transform:none!important;clip-path:none!important;scale:1!important}
+.editing .loader{display:none!important}
+.editing body{overflow:auto!important;padding-bottom:70px}
+.editing .thanks,.editing .err{display:block!important}
+.editing [contenteditable]{outline:1px dashed rgba(165,65,42,.45);outline-offset:3px;cursor:text}
+.editing [contenteditable]:hover{outline-color:#A5412A}
+.editing [contenteditable]:focus{outline:2px solid #A5412A;background:rgba(255,255,255,.12)}
+.edbar{position:fixed;z-index:999;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px;border-radius:12px;background:#2E3227;color:#F3F1EC;font:400 14px var(--sans);box-shadow:0 12px 40px -10px rgba(0,0,0,.5)}
+.edbar span{opacity:.75}
+.edbar label{display:flex;align-items:center;gap:8px;margin-left:auto}
+.edbar input{width:min(300px,50vw);height:34px;padding:0 10px;border-radius:6px;border:0;font:400 14px var(--sans)}
+.edbar button{height:36px;padding:0 16px;border-radius:99px;border:0;background:#F3F1EC;color:#2E3227;font:500 14px var(--sans);cursor:pointer}
+.edbar a{color:#F3F1EC;text-decoration:underline}
+.ridge--mid{color:rgba(46,50,39,.3);margin:calc(-1*clamp(28px,3vw,52px)) 0 clamp(36px,4.5vw,64px)}
+/* tmavá patička */
+footer{background:var(--olive);color:var(--cream)}
+.sec.dev{padding-bottom:clamp(16px,2vw,32px)}
+footer .ridge--foot{color:rgba(237,230,218,.3)}
+.foot h4{color:var(--cream)}
+.foot p,.foot a,.legal,.legal a{color:rgba(237,230,218,.65)}
+.foot a:hover,.legal a:hover{color:var(--cream)}
 </style>
 </head>
 <body class="locked">
@@ -437,104 +469,8 @@ h2 i,h3 i,.ess h2 i,.loc h2 i,.mapsec h2 i{font-style:normal;font-synthesis:none
   </div>
 </section>
 
-<!-- 01 PROJEKT + AREÁL -->
-<section class="sec ess" id="projekt">
-  <div class="w">
-    <h2 class="rv d1">Ráno u&nbsp;vody. Večer u&nbsp;vína.<br>Doma <i>pod Pálavou.</i></h2>
-    <p class="ess__p rv d2">Porta Pálava je nový areál apartmánů v&nbsp;Brodě nad Dyjí, pár minut od Novomlýnských nádrží a&nbsp;vinných sklepů. Moderní domy s&nbsp;dřevěnou fasádou, vlastní terasy a&nbsp;předzahrádky. Mezi domy zeleň, přírodní koupací jezírko, tenisový kurt i&nbsp;dětská hřiště. Místo, kam se budete rádi vracet, a&nbsp;zároveň investice v&nbsp;jedné z&nbsp;nejoblíbenějších rekreačních oblastí Moravy.</p>
-    <a href="#kontakt" class="ess__link rv d3">Chci si vybrat jako první</a>
-    <div class="am rv">
-      <ul class="am__list" id="amList">
-        <li class="am__it on" data-i="0" tabindex="0"><div class="am__hd"><small>01</small><h3>Koupací jezírko</h3><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div><div class="am__body"><div><p>Přírodní biotop uprostřed zeleně. Ranní koupání, odpoledne s knížkou na břehu a večery u vody.</p></div></div></li>
-        <li class="am__it" data-i="1" tabindex="0"><div class="am__hd"><small>02</small><h3>Terasy a předzahrádky</h3><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div><div class="am__body"><div><p>Každý apartmán má vlastní venkovní prostor: balkon, terasu nebo soukromou předzahrádku.</p></div></div></li>
-        <li class="am__it" data-i="2" tabindex="0"><div class="am__hd"><small>03</small><h3>Tenisový kurt</h3><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div><div class="am__body"><div><p>Kurt přímo v areálu pro rezidenty i jejich hosty. Žádné rezervace ve městě.</p></div></div></li>
-        <li class="am__it" data-i="3" tabindex="0"><div class="am__hd"><small>04</small><h3>Dětská hřiště</h3><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div><div class="am__body"><div><p>Bezpečné místo pro nejmenší mimo provoz aut, na dohled z teras.</p></div></div></li>
-        <li class="am__it" data-i="4" tabindex="0"><div class="am__hd"><small>05</small><h3>Parkování a zeleň</h3><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div><div class="am__body"><div><p>Stání přímo v areálu, kryté místo pro kola a zeleň mezi domy místo betonu.</p></div></div></li>
-      </ul>
-      <div class="am__pic" id="amPic">
-        <img class="noir on" src="pond.webp" alt="Koupací jezírko" loading="lazy" style="object-position:38% 50%">
-        <img class="noir" src="street.webp" alt="Terasy a předzahrádky" loading="lazy" style="object-position:58% 50%">
-        <img class="noir" src="aerial-field.webp" alt="Tenisový kurt" loading="lazy" style="object-position:32% 70%">
-        <img class="noir" src="aerial-hills.webp" alt="Dětská hřiště" loading="lazy" style="object-position:18% 60%">
-        <img class="noir" src="aerial-lake.webp" alt="Parkování a zeleň" loading="lazy" style="object-position:62% 55%">
-        <div class="am__cap"><b id="amN">01</b><span id="amT">Koupací jezírko</span></div>
-      </div>
-    </div>
-  </div>
-  </div>
-</section>
-
-<!-- 02 LOKALITA -->
-<section class="sec loc" id="lokalita">
-  <div class="w">
-    <h2 class="rv d1">Voda, víno a&nbsp;Pálava <i>na jednom místě</i></h2>
-  </div>
-  <div class="car rv d2" id="car">
-    <figure class="car__it" data-c="Dívčí hrady nad Novomlýnskými nádržemi"><img src="divci-hrady.webp" alt="Dívčí hrady nad Novomlýnskými nádržemi" loading="lazy" style="object-position:55% 50%"></figure>
-    <figure class="car__it" data-c="Vinice s Pálavou na obzoru"><img src="palava-vinice.webp" alt="Vinice s Pálavou na obzoru" loading="lazy" style="object-position:28% 50%"></figure>
-    <figure class="car__it" data-c="Víno z místních sklepů"><img src="vino.webp" alt="Sklenka bílého vína ve vinici" loading="lazy" style="object-position:32% 50%"></figure>
-    <figure class="car__it" data-c="Mikulov a zámek"><img src="mikulov.webp" alt="Mikulov se zámkem" loading="lazy" style="object-position:66% 50%"></figure>
-    <figure class="car__it" data-c="Vinice Mikulovské podoblasti"><img src="vinice-morava.webp" alt="Vinice na jižní Moravě" loading="lazy" style="object-position:60% 50%"></figure>
-    <figure class="car__it" data-c="Areál a Novomlýnské nádrže"><img src="aerial-lake.webp" alt="Areál s Novomlýnskými nádržemi v pozadí" loading="lazy" style="object-position:45% 40%"></figure>
-    <button class="car__btn prev" id="carP" aria-label="Předchozí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
-    <button class="car__btn next" id="carN" aria-label="Další"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
-  </div>
-  <div class="w">
-    <p class="car__cap" id="carCap" aria-live="polite"></p>
-    <p class="loc__state rv">Klidná obec na břehu Novomlýnských nádrží, s&nbsp;Pálavou, Mikulovem i&nbsp;Lednicí na dosah.</p>
-    <p class="loc__p rv d1">Brod nad Dyjí leží v&nbsp;okrese Břeclav, v&nbsp;srdci Mikulovské vinařské podoblasti. Největší vodní plocha jižní Moravy nabízí koupání, paddleboard i&nbsp;rybaření, v&nbsp;sousedních Pasohlávkách je aquapark Aqualand Moravia. Vápencové vrchy Pálavy jsou chráněnou krajinnou oblastí a&nbsp;biosférickou rezervací UNESCO, okolní obce žijí vínem a&nbsp;sklepními uličkami.</p>
-    <div class="loc__tags rv d2"><span>Novomlýnské nádrže</span><span>CHKO Pálava</span><span>Vinné sklepy</span><span>Cyklotrasy</span><span>Lednicko-valtický areál</span></div>
-  </div>
-</section>
-
-<section class="sec mapsec">
-  <div class="w">
-    <div class="head">
-      <h2 class="rv">Vše <i>na dosah</i></h2>
-      <p class="tag rv d1">Vzdálenosti vzdušnou čarou</p>
-    </div>
-    <div class="mapgrid">
-      <div class="places rv">
-        <ul id="places">
-          <li data-k="paso"><span>Pasohlávky<small>Aqualand Moravia</small></span><b>3,4<em>km</em></b></li>
-          <li data-k="devin"><span>Pálava<small>vrch Děvín</small></span><b>8<em>km</em></b></li>
-          <li data-k="miku"><span>Mikulov<small>zámek a centrum</small></span><b>11<em>km</em></b></li>
-          <li data-k="led"><span>Lednice<small>Lednicko-valtický areál</small></span><b>21<em>km</em></b></li>
-          <li data-k="brno"><span>Brno</span><b>36<em>km</em></b></li>
-          <li data-k="wien"><span>Vídeň</span><b>75<em>km</em></b></li>
-        </ul>
-        <p class="small">Klikněte na místo a zobrazí se na mapě.</p>
-      </div>
-      <div id="map" class="rv d1" role="img" aria-label="Mapa okolí areálu Porta Pálava"></div>
-    </div>
-  </div>
-</section>
-
-<!-- 04 DEVELOPER -->
-<section class="sec dev" id="developer">
-  <div class="w grid">
-    <div class="dev__txt">
-      <div>
-        <h2 class="rv d1">Máme za sebou<br>podobný projekt</h2>
-      </div>
-      <div class="rv d2">
-        <p>Za Porta Pálava stojí tým, který dokončil Marina Resort Strachotín: areál domů a&nbsp;apartmánů na břehu Novomlýnských nádrží, s&nbsp;výhledem na Pálavu.</p>
-        <p>Cihlové domy 3+kk s&nbsp;terasou a&nbsp;zahradou, privátní bazén pro majitele, soukromá komunikace a&nbsp;dětské hřiště. Projekt je zkolaudovaný a&nbsp;zkušenosti z&nbsp;něj přenášíme do Porta Pálava.</p>
-      </div>
-      <div class="dev__nums rv d3">
-        <div><b>XX</b><span>Nějaká hodnota</span></div>
-        <div><b>XX</b><span>Nějaká hodnota</span></div>
-        <div><b>XX</b><span>Nějaká hodnota</span></div>
-      </div>
-    </div>
-    <div class="dev__ref rv d1">
-      <div class="ref__img ref__img--photo"><img src="ref-marina.webp" alt="Marina Resort Strachotín – letecký pohled na dokončené domy s Pálavou v pozadí" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
 <!-- 05 REGISTRACE -->
-<section class="sec" id="vyhody" style="padding-bottom:clamp(24px,3vw,40px)">
+<section class="sec" id="vyhody">
   <div class="w grid">
     <div class="reg__l">
       <p class="tag rv">Registrace</p>
@@ -568,12 +504,117 @@ h2 i,h3 i,.ess h2 i,.loc h2 i,.mapsec h2 i{font-style:normal;font-synthesis:none
   </div>
 </section>
 
+<!-- 01 PROJEKT + AREÁL -->
+<section class="sec ess" id="projekt">
+  <svg class="ridge ridge--mid" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0,170 C120,165 210,150 300,118 C360,96 395,70 440,52 C470,40 492,38 515,52 C548,72 572,104 612,104 C652,104 676,46 722,34 C752,26 772,30 800,44 C880,84 980,120 1100,140 C1220,158 1340,164 1440,166"/></svg>
+  <div class="w">
+    <h2 class="rv d1">Ráno u&nbsp;vody. Večer u&nbsp;vína.<br>Doma <i>pod Pálavou.</i></h2>
+    <p class="ess__p rv d2">Porta Pálava je nový areál apartmánů v&nbsp;Brodě nad Dyjí, pár minut od Novomlýnských nádrží a&nbsp;vinných sklepů. Moderní domy s&nbsp;dřevěnou fasádou, vlastní terasy a&nbsp;předzahrádky. Mezi domy zeleň, přírodní koupací jezírko, tenisový kurt i&nbsp;dětská hřiště. Místo, kam se budete rádi vracet, a&nbsp;zároveň investice v&nbsp;jedné z&nbsp;nejoblíbenějších rekreačních oblastí Moravy.</p>
+    <a href="#kontakt" class="ess__link rv d3">Chci si vybrat jako první</a>
+    <div class="am rv">
+      <ul class="am__list" id="amList">
+        <li class="am__it on" data-i="0" tabindex="0"><div class="am__hd"><small>01</small><h3>Koupací jezírko</h3><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div><div class="am__body"><div><p>Přírodní biotop uprostřed zeleně. Ranní koupání, odpoledne s knížkou na břehu a večery u vody.</p></div></div></li>
+        <li class="am__it" data-i="1" tabindex="0"><div class="am__hd"><small>02</small><h3>Terasy a předzahrádky</h3><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div><div class="am__body"><div><p>Každý apartmán má vlastní venkovní prostor: balkon, terasu nebo soukromou předzahrádku.</p></div></div></li>
+        <li class="am__it" data-i="2" tabindex="0"><div class="am__hd"><small>03</small><h3>Tenisový kurt</h3><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div><div class="am__body"><div><p>Kurt přímo v areálu pro rezidenty i jejich hosty. Žádné rezervace ve městě.</p></div></div></li>
+        <li class="am__it" data-i="3" tabindex="0"><div class="am__hd"><small>04</small><h3>Dětská hřiště</h3><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div><div class="am__body"><div><p>Bezpečné místo pro nejmenší mimo provoz aut, na dohled z teras.</p></div></div></li>
+        <li class="am__it" data-i="4" tabindex="0"><div class="am__hd"><small>05</small><h3>Parkování a zeleň</h3><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div><div class="am__body"><div><p>Stání přímo v areálu, kryté místo pro kola a zeleň mezi domy místo betonu.</p></div></div></li>
+        <li class="am__it" data-i="5" tabindex="0"><div class="am__hd"><small>06</small><h3>Vinný sklep</h3><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div><div class="am__body"><div><p>Společný sklep v&nbsp;areálu pro vaše víno z&nbsp;okolních vinařství. Degustace s&nbsp;přáteli bez cestování.</p></div></div></li>
+      </ul>
+      <div class="am__pic" id="amPic">
+        <img class="noir on" src="pond.webp" alt="Koupací jezírko" loading="lazy" style="object-position:38% 50%">
+        <img class="noir" src="street.webp" alt="Terasy a předzahrádky" loading="lazy" style="object-position:58% 50%">
+        <img class="noir" src="aerial-field.webp" alt="Tenisový kurt" loading="lazy" style="object-position:32% 70%">
+        <img class="noir" src="aerial-hills.webp" alt="Dětská hřiště" loading="lazy" style="object-position:18% 60%">
+        <img class="noir" src="aerial-lake.webp" alt="Parkování a zeleň" loading="lazy" style="object-position:62% 55%">
+        <img class="noir" src="vino.webp" alt="Vinný sklep" loading="lazy" style="object-position:30% 50%">
+        <div class="am__cap"><b id="amN">01</b><span id="amT">Koupací jezírko</span></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- 02 LOKALITA -->
+<section class="sec loc" id="lokalita">
+  <div class="w">
+    <h2 class="rv d1">Voda, víno a&nbsp;Pálava <i>na jednom místě</i></h2>
+  </div>
+  <div class="car rv d2" id="car">
+    <figure class="car__it" data-c="Dívčí hrady nad Novomlýnskými nádržemi"><img src="divci-hrady.webp" alt="Dívčí hrady nad Novomlýnskými nádržemi" loading="lazy" style="object-position:55% 50%"></figure>
+    <figure class="car__it" data-c="Vinice s Pálavou na obzoru"><img src="palava-vinice.webp" alt="Vinice s Pálavou na obzoru" loading="lazy" style="object-position:28% 50%"></figure>
+    <figure class="car__it" data-c="Víno z místních sklepů"><img src="vino.webp" alt="Sklenka bílého vína ve vinici" loading="lazy" style="object-position:32% 50%"></figure>
+    <figure class="car__it" data-c="Mikulov a zámek"><img src="mikulov.webp" alt="Mikulov se zámkem" loading="lazy" style="object-position:66% 50%"></figure>
+    <figure class="car__it" data-c="Vinice Mikulovské podoblasti"><img src="vinice-morava.webp" alt="Vinice na jižní Moravě" loading="lazy" style="object-position:60% 50%"></figure>
+    <figure class="car__it" data-c="Areál a Novomlýnské nádrže"><img src="aerial-lake.webp" alt="Areál s Novomlýnskými nádržemi v pozadí" loading="lazy" style="object-position:45% 40%"></figure>
+    <button class="car__btn prev" id="carP" aria-label="Předchozí"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+    <button class="car__btn next" id="carN" aria-label="Další"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+  </div>
+  <div class="w">
+    <p class="car__cap" id="carCap" aria-live="polite"></p>
+    <p class="loc__state rv">Voda, víno a&nbsp;pohyb. Klidná obec na břehu Novomlýnských nádrží, pod CHKO Pálava.</p>
+    <div class="loc__hi">
+      <div class="rv"><h3>Běh a&nbsp;cyklistika</h3><p>Rovinaté trasy kolem nádrží a&nbsp;mezi vinicemi. Okolím vedou cyklotrasy Moravská vinná i&nbsp;Greenway Praha–Vídeň.</p></div>
+      <div class="rv d1"><h3>Voda</h3><p>Novomlýnské nádrže přímo u&nbsp;obce. Koupání, paddleboard, rybaření a&nbsp;kemp ATC Merkur v&nbsp;sousedních Pasohlávkách.</p></div>
+      <div class="rv d2"><h3>Víno a&nbsp;vinice</h3><p>Mikulovská vinařská podoblast, sklepy v&nbsp;Pavlově a&nbsp;Mikulově a&nbsp;Lednicko-valtický areál zapsaný na seznamu UNESCO.</p></div>
+    </div>
+    <div class="loc__tags rv d2"><span>CHKO Pálava</span><span>ATC Merkur Pasohlávky</span><span>Mikulov</span><span>Pavlov</span><span>Lednicko-valtický areál</span></div>
+  </div>
+</section>
+
+<section class="sec mapsec">
+  <div class="w">
+    <div class="head">
+      <h2 class="rv">Vše <i>na dosah</i></h2>
+      <p class="tag rv d1">Vzdálenosti vzdušnou čarou</p>
+    </div>
+    <div class="mapgrid">
+      <div class="places rv">
+        <ul id="places">
+          <li data-k="paso"><span>Pasohlávky<small>ATC Merkur · Aqualand Moravia</small></span><b>2,7<em>km</em></b></li>
+          <li data-k="devin"><span>CHKO Pálava<small>vrch Děvín</small></span><b>8<em>km</em></b></li>
+          <li data-k="pav"><span>Pavlov<small>vinařská obec pod Pálavou</small></span><b>10<em>km</em></b></li>
+          <li data-k="miku"><span>Mikulov<small>zámek a centrum</small></span><b>11<em>km</em></b></li>
+          <li data-k="led"><span>Lednicko-valtický areál<small>UNESCO</small></span><b>21<em>km</em></b></li>
+          <li data-k="brno"><span>Brno</span><b>36<em>km</em></b></li>
+        </ul>
+        <p class="small">Klikněte na místo a zobrazí se na mapě.</p>
+      </div>
+      <div id="map" class="rv d1" role="img" aria-label="Mapa okolí areálu Porta Pálava"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 DEVELOPER -->
+<section class="sec dev" id="developer">
+  <div class="w grid">
+    <div class="dev__txt">
+      <div>
+        <h2 class="rv d1">Máme za sebou<br>podobný projekt</h2>
+      </div>
+      <div class="rv d2">
+        <p>Za Porta Pálava stojí tým, který dokončil Marina Resort Strachotín: areál domů a&nbsp;apartmánů na břehu Novomlýnských nádrží, s&nbsp;výhledem na Pálavu.</p>
+        <p>Cihlové domy 3+kk s&nbsp;terasou a&nbsp;zahradou, privátní bazén pro majitele, soukromá komunikace a&nbsp;dětské hřiště. Projekt je zkolaudovaný a&nbsp;zkušenosti z&nbsp;něj přenášíme do Porta Pálava.</p>
+      </div>
+      <div class="dev__nums rv d3">
+        <div><b>XX</b><span>Nějaká hodnota</span></div>
+        <div><b>XX</b><span>Nějaká hodnota</span></div>
+        <div><b>XX</b><span>Nějaká hodnota</span></div>
+      </div>
+      <a class="dev__link rv d3" href="#" target="_blank" rel="noopener">Prohlédnout Marina Resort Strachotín</a>
+    </div>
+    <div class="dev__ref rv d1">
+      <a class="ref__img ref__img--photo" href="#" target="_blank" rel="noopener" aria-label="Web projektu Marina Resort Strachotín"><img src="ref-marina.webp" alt="Marina Resort Strachotín – letecký pohled na dokončené domy s Pálavou v pozadí" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+
+
 <footer>
   <svg class="ridge ridge--foot" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0,170 C120,165 210,150 300,118 C360,96 395,70 440,52 C470,40 492,38 515,52 C548,72 572,104 612,104 C652,104 676,46 722,34 C752,26 772,30 800,44 C880,84 980,120 1100,140 C1220,158 1340,164 1440,166"/></svg>
   <div class="w">
     <div class="foot">
-      <div><img src="logo-dark.png" alt="Porta Pálava"></div>
-      <div><h4>Projekt</h4><p><a href="#projekt">Projekt</a><br><a href="#lokalita">Lokalita</a><br><a href="#developer">Developer</a></p></div>
+      <div><img src="logo-light.png" alt="Porta Pálava"></div>
       <div><h4>Kontakt</h4><p>[Jméno obchodníka]<br>+420 000 000 000<br><a href="mailto:info@portapalava.cz">info@portapalava.cz</a></p></div>
       <div><h4>Developer</h4><p>[Název developera s.r.o.]<br>[Adresa]<br>IČO [00000000]</p></div>
     </div>
@@ -587,6 +628,42 @@ h2 i,h3 i,.ess h2 i,.loc h2 i,.mapsec h2 i{font-style:normal;font-synthesis:none
   const body=document.body;body.classList.add('locked');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+  /* ===== REŽIM ÚPRAV: otevřete web s #upravit na konci adresy ===== */
+  const EDIT=/upravit/.test(location.hash+location.search);
+  const ED_SKIP='script,style,svg,noscript,#map,.loader,.edbar,#carCap,.am__cap';
+  const edPick=root=>{const out=[];root.querySelectorAll('body *').forEach(el=>{if(el.closest(ED_SKIP))return;
+      if(out.some(o=>o.contains(el)))return;
+      if([...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))out.push(el)});return out};
+  const edLinks=root=>[...root.querySelectorAll('body a[href]')].filter(a=>!a.closest(ED_SKIP));
+  if(EDIT){
+    document.documentElement.classList.add('editing');
+    const els=edPick(document),links=edLinks(document);
+    els.forEach((el,i)=>{el.dataset.e=i;el.contentEditable='true';el.spellcheck=true});
+    links.forEach((a,i)=>a.dataset.l=i);
+    const bar=document.createElement('div');bar.className='edbar';
+    bar.innerHTML='<b>Režim úprav</b><span>Klikněte na libovolný text a přepište ho.</span><label>Odkaz: <input id="edHref" placeholder="klikněte do odkazu" disabled></label><button id="edSave">Stáhnout upravený index.html</button><a href="'+location.pathname+'">Ukončit</a>';
+    document.body.appendChild(bar);
+    let curA=null;const inp=bar.querySelector('#edHref');
+    document.addEventListener('focusin',e=>{const a=e.target.closest&&e.target.closest('a[data-l]');if(e.target===inp)return;curA=a;inp.disabled=!a;inp.value=a?a.getAttribute('href'):''});
+    document.addEventListener('click',e=>{const a=e.target.closest('a[data-l]');if(a&&!a.closest('.edbar')){e.preventDefault();curA=a;inp.disabled=false;inp.value=a.getAttribute('href')}},true);
+    inp.addEventListener('input',()=>{if(curA)curA.setAttribute('href',inp.value)});
+    bar.querySelector('#edSave').onclick=async()=>{
+      try{
+        const src=await (await fetch(location.pathname,{cache:'no-store'})).text();
+        const doc=new DOMParser().parseFromString(src,'text/html');
+        const dEls=edPick(doc),dLinks=edLinks(doc);
+        if(dEls.length!==els.length||dLinks.length!==links.length)throw new Error('Struktura stránky nesedí, obnovte stránku a zkuste to znovu.');
+        els.forEach((el,i)=>{const c=el.cloneNode(true);c.querySelectorAll('[contenteditable],[data-e],[data-l],[spellcheck]').forEach(x=>{x.removeAttribute('contenteditable');x.removeAttribute('data-e');x.removeAttribute('data-l');x.removeAttribute('spellcheck')});dEls[i].innerHTML=c.innerHTML});
+        links.forEach((a,i)=>dLinks[i].setAttribute('href',a.getAttribute('href')));
+        const out='<!doctype html>\n'+doc.documentElement.outerHTML;
+        const url=URL.createObjectURL(new Blob([out],{type:'text/html'}));
+        const dl=document.createElement('a');dl.href=url;dl.download='index.html';document.body.appendChild(dl);dl.click();dl.remove();
+        alert('Hotovo. Nahrajte stažený index.html na GitHub (Add file → Upload files) a potvrďte Commit changes.');
+      }catch(err){alert('Uložení se nepodařilo: '+err.message)}
+    };
+    window.addEventListener('beforeunload',e=>{e.preventDefault()});
+  }
 
   /* loader */
   const loader=document.getElementById('loader'),t0=Date.now();let gone=false;
@@ -605,7 +682,7 @@ h2 i,h3 i,.ess h2 i,.loc h2 i,.mapsec h2 i{font-style:normal;font-synthesis:none
 
 
   /* postupné zobrazení textu – celý web */
-  {const SKIP='.hero,.hdr,.mnav,.lightbox,#map,.loader,.track figcaption,.thanks,.err';
+  if(!EDIT){const SKIP='.hero,.hdr,.mnav,.lightbox,#map,.loader,.track figcaption,.thanks,.err';
    const sel='main h2,main h3,main p,main figcaption,main li,main label,main .link,main .ess__link,main .loc__tags span,section h2,section h3,section p,section figcaption,section li,section .link,section .ess__link,section .loc__tags span,section .ref__cap,footer h4,footer p,footer .legal>*';
    const els=[...new Set(document.querySelectorAll(sel))].filter(e=>!e.closest(SKIP)&&!e.parentElement.closest('.tr'));
    const split=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);let k=0;
@@ -637,7 +714,7 @@ h2 i,h3 i,.ess h2 i,.loc h2 i,.mapsec h2 i{font-style:normal;font-synthesis:none
 
   /* areál – interaktivní seznam */
   {const its=[...document.querySelectorAll('.am__it')],ims=[...document.querySelectorAll('#amPic img')],N=document.getElementById('amN'),T=document.getElementById('amT');let c=0,tm=null,seen=false;
-   const set=i=>{c=i;its.forEach((x,k)=>x.classList.toggle('on',k===i));ims.forEach((x,k)=>x.classList.toggle('on',k===i));N.textContent='0'+(i+1);T.textContent=its[i].querySelector('h3').textContent};
+   const set=i=>{c=i;its.forEach((x,k)=>x.classList.toggle('on',k===i));ims.forEach((x,k)=>x.classList.toggle('on',k===i));N.textContent=String(i+1).padStart(2,'0');T.textContent=its[i].querySelector('h3').textContent};
    const auto=()=>{clearInterval(tm);tm=setInterval(()=>set((c+1)%its.length),6000)};
    its.forEach((x,k)=>{x.addEventListener('click',()=>{set(k);auto()});x.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches){set(k);auto()}});x.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(k);auto()}})});
    new IntersectionObserver(es=>{if(es[0].isIntersecting&&!seen){seen=true;if(!reduce)auto()}}).observe(document.getElementById('amPic'));}
@@ -663,7 +740,7 @@ h2 i,h3 i,.ess h2 i,.loc h2 i,.mapsec h2 i{font-style:normal;font-synthesis:none
     const map=L.map('map',{scrollWheelZoom:false}).setView([48.86,16.62],11);
     L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:18,subdomains:'abcd',attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
     L.marker(site,{icon:L.divIcon({className:'',html:'<div class="pinmain"><img src="logo-light.png" alt=""></div>',iconSize:[0,0]})}).addTo(map).bindPopup('<b>Porta Pálava</b><br>Brod nad Dyjí');
-    const P={paso:[[48.9034,16.5530],'Pasohlávky · Aqualand Moravia'],devin:[[48.8686,16.6481],'Pálava · Děvín'],miku:[[48.8056,16.6378],'Mikulov'],led:[[48.7999,16.8034],'Lednice'],brno:[[49.1951,16.6068],'Brno'],wien:[[48.2082,16.3738],'Vídeň']};
+    const P={paso:[[48.8956,16.5566],'Pasohlávky · ATC Merkur'],devin:[[48.8686,16.6481],'CHKO Pálava · Děvín'],pav:[[48.8746,16.6708],'Pavlov'],miku:[[48.8056,16.6378],'Mikulov'],led:[[48.7999,16.8034],'Lednicko-valtický areál'],brno:[[49.1951,16.6068],'Brno']};
     const M={};Object.keys(P).forEach(k=>M[k]=L.marker(P[k][0],{icon:L.divIcon({className:'',html:'<div class="pin"></div>',iconSize:[10,10],iconAnchor:[5,5]})}).addTo(map).bindPopup(P[k][1]));
     const lis=document.querySelectorAll('#places li');
     lis.forEach(li=>li.addEventListener('click',()=>{lis.forEach(x=>x.classList.remove('on'));li.classList.add('on');const k=li.dataset.k;map.flyToBounds(L.latLngBounds([site,P[k][0]]).pad(.35),{duration:1});M[k].openPopup()}));
